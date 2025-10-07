@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+}
