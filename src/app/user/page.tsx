@@ -2,7 +2,18 @@
 import { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 
-const Map = dynamic(() => import('@/components/Map'), { ssr: false });
+// Optimize map loading with loading component
+const Map = dynamic(() => import('@/components/Map'), { 
+  ssr: false,
+  loading: () => (
+    <div className="h-96 bg-gray-100 rounded-2xl flex items-center justify-center">
+      <div className="text-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto mb-2"></div>
+        <p className="text-gray-600 text-sm">Loading map...</p>
+      </div>
+    </div>
+  )
+});
 
 const categories = ['Mobile', 'Laptop', 'TV', 'Monitor', 'Printer', 'Battery', 'Other'];
 
@@ -88,8 +99,9 @@ export default function UserPage() {
       {/* Header */}
       <div className="bg-white shadow-sm border-b ">
         <div className="max-w-lg mx-auto px-4 py-6 sticky top-10">
-          <h1 className="text-3xl font-bold text-gray-900 text-center">
-            ♻️ E-Waste Collection
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-3 mx-auto text-center">
+            E-Waste
+            <span className="bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent"> Collection</span>
           </h1>
           <p className="text-gray-600 text-center mt-2">Schedule your pickup today</p>
         </div>

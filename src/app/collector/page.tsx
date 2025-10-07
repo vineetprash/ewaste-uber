@@ -2,7 +2,18 @@
 import { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 
-const CollectorMap = dynamic(() => import('@/components/CollectorMap'), { ssr: false });
+// Optimize map loading with loading component
+const CollectorMap = dynamic(() => import('@/components/CollectorMap'), { 
+  ssr: false,
+  loading: () => (
+    <div className="h-full bg-gray-100 flex items-center justify-center">
+      <div className="text-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
+        <p className="text-gray-600">Loading collector map...</p>
+      </div>
+    </div>
+  )
+});
 
 export default function CollectorPage() {
   const [requests, setRequests] = useState<any[]>([]);
