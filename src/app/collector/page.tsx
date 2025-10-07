@@ -5,8 +5,8 @@ import dynamic from 'next/dynamic';
 const CollectorMap = dynamic(() => import('@/components/CollectorMap'), { ssr: false });
 
 export default function CollectorPage() {
-  const [requests, setRequests] = useState([]);
-  const [collectorId] = useState('collector_' + Math.random().toString(36).substr(2, 9));
+  const [requests, setRequests] = useState<any[]>([]);
+  const [collectorId] = useState('collector_' + Math.random().toString(36).substring(2, 11));
   const [selectedRequest, setSelectedRequest] = useState<any>(null);
   const [showStats, setShowStats] = useState(false);
 

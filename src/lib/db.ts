@@ -21,6 +21,7 @@ if (!cached) {
 }
 
 export async function connectDB() {
+  if (!cached) throw new Error('Mongoose cache is not initialized');
   if (cached.conn) return cached.conn;
   if (!cached.promise) {
     cached.promise = mongoose.connect(MONGODB_URI).then(m => m);

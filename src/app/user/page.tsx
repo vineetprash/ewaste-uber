@@ -12,8 +12,8 @@ export default function UserPage() {
   const [selected, setSelected] = useState<string[]>([]);
   const [location, setLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [address, setAddress] = useState('');
-  const [requests, setRequests] = useState([]);
-  const [userId] = useState(() => 'user_' + Math.random().toString(36).substr(2, 9));
+  const [requests, setRequests] = useState<any[]>([]);
+  const [userId] = useState(() => 'user_' + Math.random().toString(36).substring(2, 11));
   const [showMap, setShowMap] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
